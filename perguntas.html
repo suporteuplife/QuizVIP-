@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perguntas - Grupo VIP UpLife</title>
+  <style>
+    :root {
+      --primary: #1e3a8a; /* Azul UpLife */
+      --secondary: #f97316; /* Laranja */
+      --background: #f1f5f9;
+      --text: #0f172a;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--background);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .quiz-container {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      width: 100%;
+      max-width: 600px;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .quiz-header {
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .quiz-header h2 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .quiz-header p {
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .question {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .options button {
+      padding: 12px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      background: var(--white);
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 1rem;
+      text-align: left;
+    }
+
+    .options button:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .options button.correct {
+      background: #16a34a;
+      color: var(--white);
+      border-color: #16a34a;
+    }
+
+    .options button.wrong {
+      background: #dc2626;
+      color: var(--white);
+      border-color: #dc2626;
+    }
+
+    .next-btn {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--secondary);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: none;
+      transition: 0.3s;
+    }
+
+    .next-btn:hover {
+      background: #ea580c;
+    }
+
+    .result {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: bold;
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <div class="quiz-header">
+      <h2>Bem-vindo, <span id="userName"></span> 👋</h2>
+      <p>Responda as perguntas e teste seus conhecimentos!</p>
+    </div>
+    <div id="quiz">
+      <div class="question" id="question">Carregando pergunta...</div>
+      <div class="options" id="options"></div>
+      <button class="next-btn" id="nextBtn">Próxima</button>
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+
+  <script>
+    const userName = localStorage.getItem("vipUser") || "Convidado";
+    document.getElementById("userName").textContent = userName;
+
+    const questions = [
+      {
+        question: "No PCP, qual é a função principal do MRP (Material Requirements Planning)?",
+        options: [
+          "Controlar custos do projeto",
+          "Planejar necessidades de materiais",
+          "Definir o cronograma de manutenção",
+          "Gerenciar recursos humanos"
+        ],
+        answer: 1
+      },
+      {
+        question: "No Primavera P6, a sigla WBS significa:",
+        options: [
+          "Work Breakdown Structure",
+          "Workflow Basic Schedule",
+          "Work Budget System",
+          "Wide Baseline Schedule"
+        ],
+        answer: 0
+      },
+      {
+        question: "No MS Project, o caminho crítico indica:",
+        options: [
+          "As atividades com menor prioridade",
+          "As atividades que não afetam o prazo final",
+          "As atividades que definem a duração total do projeto",
+          "As atividades que possuem folga positiva"
+        ],
+        answer: 2
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("nextBtn");
+    const resultEl = document.getElementById("result");
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      questionEl.textContent = q.question;
+      optionsEl.innerHTML = "";
+
+      q.options.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.textContent = option;
+        btn.addEventListener("click", () => selectAnswer(btn, index));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(button, index) {
+      const q = questions[currentQuestion];
+      const buttons = optionsEl.querySelectorAll("button");
+
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        if (Array.from(buttons).indexOf(btn) === q.answer) {
+          btn.classList.add("correct");
+        }
+      });
+
+      if (index === q.answer) {
+        button.classList.add("correct");
+        score++;
+      } else {
+        button.classList.add("wrong");
+      }
+
+      nextBtn.style.display = "block";
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+        nextBtn.style.display = "none";
+      } else {
+        showResult();
+      }
+    });
+
+    function showResult() {
+      questionEl.style.display = "none";
+      optionsEl.style.display = "none";
+      nextBtn.style.display = "none";
+      resultEl.style.display = "block";
+      resultEl.textContent = `Parabéns, ${userName}! 🎉 Você acertou ${score} de ${questions.length} perguntas.`;
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>

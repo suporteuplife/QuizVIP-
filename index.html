@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Grupo VIP UpLife</title>
+  <style>
+    /* ======== ESTILO GERAL ======== */
+    :root {
+      --primary: #1e3a8a; /* Azul UpLife */
+      --secondary: #f97316; /* Laranja destaque */
+      --background: #f1f5f9;
+      --text: #0f172a;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--background);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    /* ======== CONTAINER LOGIN ======== */
+    .login-card {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .login-card h1 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .login-card p {
+      color: var(--text);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    /* ======== INPUT ======== */
+    .login-card input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 1.5rem;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+
+    .login-card input:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 6px var(--secondary);
+    }
+
+    /* ======== BOTÃO ======== */
+    .login-card button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-card button:hover {
+      background: var(--secondary);
+    }
+
+    /* ======== ANIMAÇÃO ======== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ======== RODAPÉ ======== */
+    .footer {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <h1>Grupo VIP</h1>
+    <p>Bem-vindo à área exclusiva da UpLife Educacional</p>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Digite seu nome" required />
+      <button type="submit">Entrar</button>
+    </form>
+    <div class="footer">© 2025 UpLife Educacional</div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      if (username) {
+        // Salva no localStorage para usar depois na página do jogo
+        localStorage.setItem("vipUser", username);
+        // Redireciona para a página de perguntas
+        window.location.href = "perguntas.html";
+      }
+    });
+  </script>
+</body>
+</html>
